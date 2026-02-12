@@ -1,0 +1,76 @@
+<snippets authors="Michel Maillard" filetypes="Markdown" license="BSD" name="markdown-snippets" namespace="md">
+ <script>function fileName() { return document.fileName(); }
+function fileUrl() { return document.url(); }
+function encoding() { return document.encoding(); }
+function selection() { return view.selectedText(); }
+function year() { return new Date().getFullYear(); }
+function upper(x) { return x.toUpperCase(); }
+function lower(x) { return x.toLowerCase(); }
+</script>
+ <item>
+  <match>section-classe</match>
+  <fillin type="template">[.${classname}]
+  ## ${titre}
+  ${cursor}</fillin>
+ </item>
+ <item>
+  <match>button</match>
+  <fillin type="template">[button "${texte}" href="${url}"]${cursor}</fillin>
+ </item>
+ <item>
+  <match>button-classe</match>
+  <fillin type="template">[button.${classname} "${texte}" href="/${url}/"]${cursor}</fillin>
+ </item>
+ <item>
+  <match>figure</match>
+  <fillin type="template">[image ${filename.jpg}]${cursor}</fillin>
+ </item>
+ <item>
+  <match>strong</match>
+  <fillin type="template">**${bold text}**${cursor}</fillin>
+ </item>
+ <item>
+  <match>emphasis</match>
+  <fillin type="template">*${emphasis text}*${cursor}</fillin>
+ </item>
+ <item>
+  <match>code</match>
+  <fillin type="template">`${code}`${cursor}</fillin>
+ </item>
+ <item>
+  <match>strikethrough</match>
+  <fillin type="template">~${strikethrough}~${cursor}</fillin>
+ </item>
+ <item>
+  <match>quoted</match>
+  <fillin type="template">"${quoted text}"${cursor}</fillin>
+ </item>
+ <item>
+  <match>highlighted</match>
+  <fillin type="template">|${highlighted}|${cursor}</fillin>
+ </item>
+ <item>
+  <match>bold</match>
+  <fillin type="template">•${bold texte}•${cursor}</fillin>
+ </item>
+ <item>
+  <match>heading-classe</match>
+  <fillin type="template"># ${texte} { .${classname} }${cursor}</fillin>
+ </item>
+ <item>
+  <match>heading-id</match>
+  <fillin type="template">## ${texte} { #${id} }${cursor}</fillin>
+ </item>
+ <item>
+  <match>yaml</match>
+  <fillin type="template">---
+title: ${title}
+date: ${2026-02-13}
+tags: [${tag1}, ${tag2}]
+---
+
+# ${texte}
+
+${cursor}</fillin>
+ </item>
+</snippets>

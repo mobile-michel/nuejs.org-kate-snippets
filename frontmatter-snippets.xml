@@ -1,0 +1,62 @@
+<snippets authors="Michel Maillard" filetypes="Markdown" license="BSD" name="frontmatter-snippets" namespace="fm">
+ <script>function fileName() { return document.fileName(); }
+function fileUrl() { return document.url(); }
+function encoding() { return document.encoding(); }
+function selection() { return view.selectedText(); }
+function year() { return new Date().getFullYear(); }
+function upper(x) { return x.toUpperCase(); }
+function lower(x) { return x.toLowerCase(); }
+</script>
+ <item>
+  <match>title</match>
+  <fillin type="template">title: ${The UNIX of the web}</fillin>
+ </item>
+ <item>
+  <match>description</match>
+  <fillin type="template">description: ${Standards-first web framework}</fillin>
+ </item>
+ <item>
+  <match>title_template</match>
+  <fillin type="template">title_template: "%s / Acme Inc (DEV)"</fillin>
+ </item>
+ <item>
+  <match>favicon</match>
+  <fillin type="template">favicon: /img/${logo.svg}</fillin>
+ </item>
+ <item>
+  <match>og_image</match>
+  <fillin type="template">og_image: /img/${social.png}</fillin>
+ </item>
+ <item>
+  <match>viewport</match>
+  <fillin type="template">viewport: width=device-width,initial-scale=${1}</fillin>
+ </item>
+ <item>
+  <match>language</match>
+  <fillin type="template">language: ${fr-CH}</fillin>
+ </item>
+ <item>
+  <match>direction</match>
+  <fillin type="template">direction: ${ltr/rtl}</fillin>
+ </item>
+ <item>
+  <match>body-classname</match>
+  <fillin type="template">class: ${dark}</fillin>
+ </item>
+ <item>
+  <match>pubDate</match>
+  <fillin type="template">pubDate: ${2026-02-14}</fillin>
+ </item>
+ <item>
+  <match>author</match>
+  <fillin type="template">author: ${John Doe}</fillin>
+ </item>
+ <item>
+  <match>robots</match>
+  <fillin type="template">robots: ${index/noindex}, ${follow/nofollow}</fillin>
+ </item>
+ <item>
+  <match>section</match>
+  <fillin type="template">sections: [${hero}, ${features}]</fillin>
+ </item>
+</snippets>

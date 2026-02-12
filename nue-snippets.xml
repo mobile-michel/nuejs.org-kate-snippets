@@ -1,0 +1,198 @@
+<snippets authors="Nue Documentation" filetypes="HTML" license="MIT" name="Nue Snippets" namespace="nue">
+ <script>function fileName() { return document.fileName(); }
+        function fileUrl() { return document.url(); }
+        function encoding() { return document.encoding(); }
+        function selection() { return view.selectedText(); }
+        function year() { return new Date().getFullYear(); }
+        function upper(x) { return x.toUpperCase(); }
+        function lower(x) { return x.toLowerCase(); }
+    </script>
+ <item>
+  <match>component</match>
+  <fillin type="template">&lt;div @name="${1:my-component}" class="${2:container}">
+            &lt;h1>{ ${3:title} }&lt;/h1>
+            &lt;p>{ ${4:description} }&lt;/p>
+            &lt;script>
+            ${3:title} = "${5:Hello}"
+            ${4:description} = "${6:My component}"
+            &lt;/script>
+            &lt;/div></fillin>
+ </item>
+ <item>
+  <match>dhtml</match>
+  <fillin type="template">&lt;!doctype dhtml>
+
+            &lt;${1:div} @name="${2:my-app}">
+            &lt;h1>{ ${3:title} }&lt;/h1>
+            &lt;script>
+            ${3:title} = "${4:My App}"
+            &lt;/script>
+            &lt;/${1:div}></fillin>
+ </item>
+ <item>
+  <match>button</match>
+  <fillin type="template">&lt;button @click="${1:handleClick}" class="btn">
+            ${2:Click me}
+            &lt;/button>
+
+            &lt;script>
+            ${1:handleClick}() {
+            ${3:// do something}
+            }
+            &lt;/script></fillin>
+ </item>
+ <item>
+  <match>if</match>
+  <fillin type="template">&lt;${1:div} :if="${2:condition}">
+            ${3:Content visible if true}
+            &lt;/${1:div}></fillin>
+ </item>
+ <item>
+  <match>for</match>
+  <fillin type="template">&lt;${1:li} :for="${2:item} in ${3:items}" :key="${2:item}.id">
+            { ${2:item}.${4:name} }
+            &lt;/${1:li}></fillin>
+ </item>
+ <item>
+  <match>class</match>
+  <fillin type="template">:class="{ ${1:active}: ${2:isActive}, ${3:disabled}: ${4:!isEnabled} }"</fillin>
+ </item>
+ <item>
+  <match>is</match>
+  <fillin type="template">&lt;${1:div} :is="${2:component-name}">
+            ${3:Content}
+            &lt;/${1:div}></fillin>
+ </item>
+ <item>
+  <match>form</match>
+  <fillin type="template">&lt;form @submit.prevent="${1:handleSubmit}">
+            &lt;label>
+            &lt;h3>${2:Label}&lt;/h3>
+            &lt;input type="text" name="${3:fieldName}" required>
+            &lt;/label>
+            &lt;button>${4:Submit}&lt;/button>
+            &lt;script>
+            async ${1:handleSubmit}(e) {
+            const data = new FormData(e.target)
+            ${5:// process data}
+            }
+            &lt;/script>
+            &lt;/form></fillin>
+ </item>
+ <item>
+  <match>input</match>
+  <fillin type="template">&lt;input type="${1:text}" name="${2:fieldName}" placeholder="${3:Enter text}" required></fillin>
+ </item>
+ <item>
+  <match>spa</match>
+  <fillin type="template">&lt;!doctype dhtml>
+
+            &lt;script>
+            import { state } from 'state'
+            state.setup({ route: '/${1::id}', autolink: true })
+            &lt;/script>
+
+            &lt;body>
+            &lt;main>
+            &lt;article/>
+            &lt;/main>
+
+            &lt;script>
+            state.on('${1:id}', ({ ${1:id} }) => {
+            const root = document.querySelector('article')
+            this.mount(${1:id} ? '${2:detail}' : '${3:list}', root)
+            })
+
+            mounted() {
+            state.init()
+            }
+            &lt;/script>
+            &lt;/body></fillin>
+ </item>
+ <item>
+  <match>mounted</match>
+  <fillin type="template">async mounted() {
+                const response = await fetch('${1:/api/data}')
+                this.${2:data} = await response.json()
+                }</fillin>
+ </item>
+ <item>
+  <match>getter</match>
+  <fillin type="template">get ${1:propertyName}() {
+                return ${2:computed value}
+                }</fillin>
+ </item>
+ <item>
+  <match>method</match>
+  <fillin type="template">${1:methodName}() {
+                ${2:// method body}
+                }</fillin>
+ </item>
+ <item>
+  <match>expr</match>
+  <fillin type="template">{ ${1:variable} }</fillin>
+ </item>
+ <item>
+  <match>html</match>
+  <fillin type="template">{{ ${1:htmlVariable} }}</fillin>
+ </item>
+ <item>
+  <match>ternary</match>
+  <fillin type="template">{ ${1:condition} ? '${2:true}' : '${3:false}' }</fillin>
+ </item>
+ <item>
+  <match>list</match>
+  <fillin type="template">&lt;ul>
+            &lt;li :for="${1:item} in ${2:items}" :key="${1:item}.id">
+            { ${1:item}.${3:name} }
+            &lt;/li>
+            &lt;/ul>
+
+            &lt;script>
+            ${2:items} = [
+            { id: 1, ${3:name}: "${4:Item 1}" }
+            ]
+            &lt;/script></fillin>
+ </item>
+ <item>
+  <match>grid</match>
+  <fillin type="template">&lt;div class="grid">
+            &lt;article :for="${1:item} in ${2:items}" :key="${1:item}.id">
+            &lt;h3>{ ${1:item}.${3:title} }&lt;/h3>
+            &lt;p>{ ${1:item}.${4:description} }&lt;/p>
+            &lt;/article>
+            &lt;/div></fillin>
+ </item>
+ <item>
+  <match>layout</match>
+  <fillin type="template">&lt;!html lib>
+
+            &lt;div @name="${1:layout-name}" class="${2:layout}">
+            &lt;header>
+            &lt;nav>${3:Navigation}&lt;/nav>
+            &lt;/header>
+            &lt;main>
+            &lt;slot/>
+            &lt;/main>
+            &lt;footer>
+            ${4:Footer}
+            &lt;/footer>
+            &lt;/div></fillin>
+ </item>
+ <item>
+  <match>slot</match>
+  <fillin type="template">&lt;slot/></fillin>
+ </item>
+ <item>
+  <match>lib</match>
+  <fillin type="template">&lt;!dhtml lib>
+
+            &lt;div @name="${1:component-1}">
+            ${2:Component 1 content}
+            &lt;/div>
+
+            &lt;div @name="${2:component-2}">
+            ${3:Component 2 content}
+            &lt;/div></fillin>
+ </item>
+</snippets>

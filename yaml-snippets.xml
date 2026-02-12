@@ -1,0 +1,167 @@
+<snippets authors="Michel Maillard" filetypes="YAML" license="BSD" name="yaml-snippets" namespace="ym">
+ <script>function fileName() { return document.fileName(); }
+function fileUrl() { return document.url(); }
+function encoding() { return document.encoding(); }
+function selection() { return view.selectedText(); }
+function year() { return new Date().getFullYear(); }
+function upper(x) { return x.toUpperCase(); }
+function lower(x) { return x.toLowerCase(); }
+</script>
+ <item>
+  <match>port</match>
+  <fillin type="template">port: ${8080}</fillin>
+ </item>
+ <item>
+  <match>origin</match>
+  <fillin type="template">site:
+  origin: ${https://example.com}</fillin>
+ </item>
+ <item>
+  <match>view_transition</match>
+  <fillin type="template">site:
+  view_transitions: ${default=true}</fillin>
+ </item>
+ <item>
+  <match>skip-processing</match>
+  <fillin type="template">site:
+  skip: [${test}/, ${@plans}/]</fillin>
+ </item>
+ <item>
+  <match>css-layers</match>
+  <fillin type="template">design:
+  layers: [ ${settings}, ${elements}, ${components} ]</fillin>
+ </item>
+ <item>
+  <match>css-limit</match>
+  <fillin type="template">design:
+  max_class_names: ${3}</fillin>
+ </item>
+ <item>
+  <match>css-inline</match>
+  <fillin type="template">design:
+  inline_css: ${true}</fillin>
+ </item>
+ <item>
+  <match>server-directory</match>
+  <fillin type="template">server:
+  dir: ${@shared/server}</fillin>
+ </item>
+ <item>
+  <match>server-reload</match>
+  <fillin type="template">server:
+  reload: ${true}</fillin>
+ </item>
+ <item>
+  <match>server-backend</match>
+  <fillin type="template">server:
+  url: ${http://localhost:5000}</fillin>
+ </item>
+ <item>
+  <match>server-routes</match>
+  <fillin type="template">server:
+  routes: [/${api}/, /${private}/]</fillin>
+ </item>
+ <item>
+  <match>collection-include</match>
+  <fillin type="template">collections:
+  ${blog}:
+    include: [${posts}/]</fillin>
+ </item>
+ <item>
+  <match>collection-require</match>
+  <fillin type="template">collections:
+  ${blog}:
+    require: [${date}]</fillin>
+ </item>
+ <item>
+  <match>collection-tags</match>
+  <fillin type="template">collections:
+  ${blog}:
+    tags: [${design}]</fillin>
+ </item>
+ <item>
+  <match>collection-exclude</match>
+  <fillin type="template">collections:
+  ${blog}:
+    skip: [${draft}]</fillin>
+ </item>
+ <item>
+  <match>collection-sort</match>
+  <fillin type="template">collections:
+  ${blog}:
+    sort: ${date/name} ${desc/asc}</fillin>
+ </item>
+ <item>
+  <match>sitemap-generate</match>
+  <fillin type="template">sitemap:
+  enabled: ${true/false}</fillin>
+ </item>
+ <item>
+  <match>sitemap-skip</match>
+  <fillin type="template">sitemap:
+  skip: [${draft}, ${private}]</fillin>
+ </item>
+ <item>
+  <match>rss-generate</match>
+  <fillin type="template">rss:
+  enabled: ${true/false}</fillin>
+ </item>
+ <item>
+  <match>rss-collection</match>
+  <fillin type="template">rss:
+  collection: ${blog}</fillin>
+ </item>
+ <item>
+  <match>rss-metadata</match>
+  <fillin type="template">rss:
+  title: ${Acme developer blog}
+  description: ${Latest news on web technologies}</fillin>
+ </item>
+ <item>
+  <match>import_map</match>
+  <fillin type="template">import_map:
+  app: /${@shared/app/index.js}
+  ${d3}: /${lib/d3.js}</fillin>
+ </item>
+ <item>
+  <match>content-heading</match>
+  <fillin type="template">content:
+  heading_ids: ${true/false}</fillin>
+ </item>
+ <item>
+  <match>content-section</match>
+  <fillin type="template">content:
+  sections: ${true/false}</fillin>
+ </item>
+ <item>
+  <match>content-classname</match>
+  <fillin type="template">content:
+  sections: [${hero}, ${features}, ${testimonials}]</fillin>
+ </item>
+ <item>
+  <match>content-div</match>
+  <fillin type="template">content:
+  section_wrapper: ${wrap/null}</fillin>
+ </item>
+ <item>
+  <match>meta-title</match>
+  <fillin type="template">meta:
+  title: ${The UNIX of the web}</fillin>
+ </item>
+ <item>
+  <match>meta-title_template</match>
+  <fillin type="template">meta:
+  title_template: "%s / ${Acme Inc (DEV)}"</fillin>
+ </item>
+ <item>
+  <match>svg-process</match>
+  <fillin type="template">svg:
+  process: ${true/false}</fillin>
+ </item>
+ <item>
+  <match>svg-fonts</match>
+  <fillin type="template">svg:
+  fonts:
+    ${Inter}: ${@shared/design/inter.woff2}</fillin>
+ </item>
+</snippets>
